@@ -898,7 +898,7 @@ export default function App() {
         </main>
       )}
 
-      <Footer t={t} onNavigate={navigate} onSubscribe={() => showToast('Subscribed!')} />
+      <Footer t={t} onNavigate={navigate} onToggleLang={() => setLang((l) => (l === 'en' ? 'ar' : 'en'))} />
 
       {/* Cart Drawer */}
       {(cartOpen || quickView) && (

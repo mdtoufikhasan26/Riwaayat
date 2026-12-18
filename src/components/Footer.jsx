@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronDown, Globe, Camera, Share2, MessageCircle } from 'lucide-react';
 
-export default function Footer({ t, onNavigate }) {
+export default function Footer({ t, onNavigate, onToggleLang }) {
   return (
     <footer className="relative bg-navy text-white/80 pt-20 pb-0 overflow-hidden border-t border-gold/25">
       <div className="max-w-[1340px] mx-auto px-6">
@@ -74,10 +74,13 @@ export default function Footer({ t, onNavigate }) {
         <div className="border-t border-white/15 py-6 flex flex-wrap justify-between items-center gap-4 text-xs text-white/65">
           <span>{t.footerCopy}</span>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-white/25 rounded-xs text-white/85">
-            <span>(QAR ﷼)</span>
+          <button
+            onClick={onToggleLang}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-white/25 rounded-xs text-white/85 hover:border-gold hover:text-gold transition-colors cursor-pointer"
+          >
+            <span>{t.langBtn}</span>
             <ChevronDown className="w-3.5 h-3.5" />
-          </div>
+          </button>
 
           <div className="flex items-center gap-2">
             {/* Visa */}

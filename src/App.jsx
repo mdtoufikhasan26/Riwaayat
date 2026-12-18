@@ -73,6 +73,21 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
+  const toggleLanguage = () => {
+    const root = document.getElementById('app-shell');
+    if (root) {
+      gsap.to(root, {
+        opacity: 0,
+        duration: 0.15,
+        onComplete: () => {
+          setLang((l) => (l === 'en' ? 'ar' : 'en'));
+          gsap.to(root, { opacity: 1, duration: 0.22, delay: 0.04 });
+        }
+      });
+    } else {
+      setLang((l) => (l === 'en' ? 'ar' : 'en'));
+    }
+  };
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(''), 2600);
@@ -137,12 +152,12 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div id="app-shell" className="min-h-screen flex flex-col">
       <Header
         t={t}
         page={page}
         onNavigate={navigate}
-        onToggleLang={() => setLang((l) => (l === 'en' ? 'ar' : 'en'))}
+        onToggleLang={toggleLanguage}
         wishlistCount={wishlist.length}
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}
@@ -898,7 +913,7 @@ export default function App() {
         </main>
       )}
 
-      <Footer t={t} onNavigate={navigate} onToggleLang={() => setLang((l) => (l === 'en' ? 'ar' : 'en'))} />
+      <Footer t={t} onNavigate={navigate} onToggleLang={toggleLanguage} />
 
       {/* Cart Drawer */}
       {(cartOpen || quickView) && (
@@ -912,8 +927,8 @@ export default function App() {
       )}
 
       <aside
-        className={`fixed top-0 end-0 w-full max-w-[400px] h-screen bg-white z-50 flex flex-col shadow-2xl transition-transform duration-300 ${
-          cartOpen ? 'translate-x-0' : 'ltr:translate-x-full rtl:-translate-x-full'
+        className={`fixed top-0 end-0 w-full max-w-[400px] h-screen bg-white z-50 flex flex-col shadow-2xl transition-opacity duration-250 ${
+          cartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
         <div className="px-6 py-5 bg-navy text-gold-light flex justify-between items-center">

@@ -913,7 +913,7 @@ export default function App() {
         </main>
       )}
 
-      <Footer t={t} onNavigate={navigate} onToggleLang={toggleLanguage} />
+      <Footer t={t} lang={lang} onNavigate={navigate} onToggleLang={toggleLanguage} />
 
       {/* Cart Drawer */}
       {(cartOpen || quickView) && (

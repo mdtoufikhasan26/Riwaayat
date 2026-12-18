@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronDown, Globe, Camera, Share2, MessageCircle } from 'lucide-react';
 
-export default function Footer({ t, onNavigate, onToggleLang }) {
+export default function Footer({ t, lang, onNavigate, onToggleLang }) {
   return (
     <footer className="relative bg-navy text-white/80 pt-20 pb-0 overflow-hidden border-t border-gold/25">
       <div className="max-w-[1340px] mx-auto px-6">
@@ -30,7 +30,9 @@ export default function Footer({ t, onNavigate, onToggleLang }) {
 
           {/* Col 2: EXPLORE */}
           <div>
-            <h4 className="font-serif text-sm tracking-[1.5px] uppercase text-white mb-5">EXPLORE</h4>
+            <h4 className="font-serif text-sm tracking-[1.5px] uppercase text-white mb-5">
+              {lang === 'ar' ? 'استكشفي' : 'EXPLORE'}
+            </h4>
             <ul className="space-y-3 text-xs text-white/75">
               <li><button onClick={() => onNavigate('shop')} className="hover:text-gold transition-colors cursor-pointer">{t.cat1}</button></li>
               <li><button onClick={() => onNavigate('shop')} className="hover:text-gold transition-colors cursor-pointer">{t.cat2}</button></li>
@@ -41,7 +43,9 @@ export default function Footer({ t, onNavigate, onToggleLang }) {
 
           {/* Col 3: HELP */}
           <div>
-            <h4 className="font-serif text-sm tracking-[1.5px] uppercase text-white mb-5">HELP</h4>
+            <h4 className="font-serif text-sm tracking-[1.5px] uppercase text-white mb-5">
+              {lang === 'ar' ? 'المساعدة' : 'HELP'}
+            </h4>
             <ul className="space-y-3 text-xs text-white/75">
               <li><button onClick={() => onNavigate('home')} className="hover:text-gold transition-colors cursor-pointer">{t.navHome}</button></li>
               <li><button onClick={() => onNavigate('about')} className="hover:text-gold transition-colors cursor-pointer">{t.navAbout}</button></li>
@@ -52,17 +56,19 @@ export default function Footer({ t, onNavigate, onToggleLang }) {
 
           {/* Col 4: STORE INFORMATION */}
           <div>
-            <h4 className="font-serif text-sm tracking-[1.5px] uppercase text-white mb-5">STORE INFORMATION</h4>
+            <h4 className="font-serif text-sm tracking-[1.5px] uppercase text-white mb-5">
+              {lang === 'ar' ? 'معلومات المتجر' : 'STORE INFORMATION'}
+            </h4>
             <ul className="space-y-3 text-xs text-white/75">
-              <li>Email: hello@riwaayatfashion.qa</li>
-              <li>Phone: +974 5550 1234</li>
+              <li>{lang === 'ar' ? 'البريد:' : 'Email:'} hello@riwaayatfashion.qa</li>
+              <li>{lang === 'ar' ? 'الهاتف:' : 'Phone:'} <span dir="ltr">+974 5550 1234</span></li>
               <li>{t.contactAddr}</li>
               <li>
                 <button
                   onClick={() => onNavigate('contact')}
                   className="inline-flex items-center gap-2 text-white border-b border-white/50 pb-1 hover:text-gold hover:border-gold transition-colors cursor-pointer mt-1"
                 >
-                  <span>Get direction</span>
+                  <span>{lang === 'ar' ? 'الاتجاهات' : 'Get direction'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </li>
@@ -82,7 +88,7 @@ export default function Footer({ t, onNavigate, onToggleLang }) {
             <ChevronDown className="w-3.5 h-3.5" />
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" dir="ltr">
             {/* Visa */}
             <div className="h-7 px-2.5 bg-white rounded-xs flex items-center justify-center">
               <svg viewBox="0 0 48 16" className="h-3.5 w-auto" aria-label="Visa">
